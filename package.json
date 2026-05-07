@@ -1,0 +1,50 @@
+{
+  "name": "e2t-converter",
+  "version": "0.1.0",
+  "description": "Electron to Tauri migration tool - Analyze, Convert, Verify",
+  "main": "dist/index.js",
+  "bin": {
+    "e2t": "dist/cli/bin.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint src --ext .ts",
+    "cli": "ts-node src/cli/index.ts"
+  },
+  "keywords": [
+    "electron",
+    "tauri",
+    "migration",
+    "converter",
+    "desktop-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0",
+    "ts-node": "^10.9.0",
+    "@types/babel__core": "^7.20.0",
+    "@types/babel__traverse": "^7.20.0",
+    "@types/handlebars": "^4.1.0",
+    "@types/commander": "^2.12.0"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "@babel/generator": "^7.23.0",
+    "commander": "^12.0.0",
+    "handlebars": "^4.7.0",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "cli-table3": "^0.6.3",
+    "fast-glob": "^3.3.0",
+    "fs-extra": "^11.2.0",
+    "git": "^0.1.5"
+  }
+}

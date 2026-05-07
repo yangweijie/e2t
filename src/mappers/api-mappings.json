@@ -1,0 +1,179 @@
+[
+  {
+    "electron": {
+      "module": "electron",
+      "method": "ipcMain.handle",
+      "category": "ipc"
+    },
+    "tauri": {
+      "command": "#[tauri::command]",
+      "rustCode": "#[tauri::command]\nasync fn {{commandName}}({{params}}) -> Result<{{returnType}}, String> {\n    // Implementation\n}"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy",
+    "example": {
+      "before": "ipcMain.handle('get-data', async (event, arg) => {\n  return await fetchData(arg);\n});",
+      "after": "#[tauri::command]\nasync fn get_data(arg: String) -> Result<String, String> {\n    // Rust implementation\n}"
+    }
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "ipcRenderer.invoke",
+      "category": "ipc"
+    },
+    "tauri": {
+      "command": "invoke",
+      "rustCode": "import { invoke } from '@tauri-apps/api/core';\nconst result = await invoke('{{commandName}}', { {{params}} });"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy",
+    "example": {
+      "before": "const result = await ipcRenderer.invoke('get-data', arg);",
+      "after": "const result = await invoke('get_data', { arg });"
+    }
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "BrowserWindow",
+      "category": "window"
+    },
+    "tauri": {
+      "config": "tauri.conf.json > app > windows",
+      "rustCode": "use tauri::Window;\n\n// Window configuration in taururi.conf.json\n{\n  \"app\": {\n    \"windows\": [\n      {\n        \"title\": \"{{title}}\",\n        \"width\": {{width}},\n        \"height\": {{height}}\n      }\n    ]\n  }\n}"
+    },
+    "conversionType": "semi-automatic",
+    "difficulty": "medium",
+    "notes": "BrowserWindow options need to be mapped to taururi.conf.json window configuration"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "app.getPath",
+      "category": "app"
+    },
+    "tauri": {
+      "command": "path",
+      "rustCode": "use tauri::api::path;\n\nlet app_dir = path::app_dir();\nlet config_dir = path::app_config_dir();"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "dialog.showOpenDialog",
+      "category": "dialog"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-dialog",
+      "rustCode": "use tauri_plugin_dialog::DialogExt;\n\nlet file = app.dialog().file().pick_file();"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy",
+    "example": {
+      "before": "const result = await dialog.showOpenDialog({ properties: ['openFile'] });",
+      "after": "const result = await open({ multiple: false, directory: false });"
+    }
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "Notification",
+      "category": "notification"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-notification",
+      "npmPackage": "@tauri-apps/plugin-notification",
+      "rustCode": "use tauri_plugin_notification::NotificationExt;\n\napp.notification().builder().title(\"Title\").body(\"Body\").show();"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "Tray",
+      "category": "tray"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-tray",
+      "rustCode": "use tauri::{\n    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},\n    menu::{Menu, MenuItem},\n};\n\nlet tray = TrayIconBuilder::new()\n    .icon(app.default_window_icon().unwrap().clone())\n    .menu(&menu)\n    .on_tray_icon_event(|tray, event| { /* handler */ })\n    .build(app)?;"
+    },
+    "conversionType": "semi-automatic",
+    "difficulty": "medium",
+    "notes": "Tray API structure differs significantly between Electron and Tauri"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "shell.openExternal",
+      "category": "shell"
+    },
+    "tauri": {
+      "command": "opener",
+      "npmPackage": "@tauri-apps/plugin-opener",
+      "rustCode": "use tauri_plugin_opener::OpenerExt;\n\napp.opener().open_url(url, None)?;"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "clipboard.readText",
+      "category": "clipboard"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-clipboard",
+      "npmPackage": "@tauri-apps/plugin-clipboard-manager",
+      "rustCode": "use tauri_plugin_clipboard::ClipboardExt;\n\nlet text = app.clipboard().read_text();"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "autoUpdater",
+      "category": "updater"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-updater",
+      "npmPackage": "@tauri-apps/plugin-updater",
+      "rustCode": "use tauri_plugin_updater::UpdaterExt;\n\nlet update = app.updater().check().await?;\nif update.is_update_available() {\n    update.download_and_install().await?;\n}"
+    },
+    "conversionType": "semi-automatic",
+    "difficulty": "medium",
+    "notes": "Updater configuration and endpoint setup required"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "globalShortcut.register",
+      "category": "shortcut"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-global-shortcut",
+      "npmPackage": "@tauri-apps/plugin-global-shortcut",
+      "rustCode": "use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};\n\nlet shortcut = Shortcut::new(Some(Modifiers::CONTROL), Code::KeyD);\napp.global_shortcut().on_shortcut(shortcut, |app, shortcut, event| { /* handler */ });"
+    },
+    "conversionType": "automatic",
+    "difficulty": "easy"
+  },
+  {
+    "electron": {
+      "module": "electron",
+      "method": "Menu",
+      "category": "menu"
+    },
+    "tauri": {
+      "plugin": "tauri-plugin-menu",
+      "rustCode": "use tauri::menu::{Menu, MenuItem, Submenu};\n\nlet menu = Menu::with_items(app, &[\n    &Submenu::with_items(app, \"File\", true, &[\n        &MenuItem::with_id(app, \"open\", \"Open\", true, None::<&str>)?,\n        &MenuItem::with_id(app, \"quit\", \"Quit\", true, Some(\"CmdOrCtrl+Q\"))?,\n    ])?,\n])?;"
+    },
+    "conversionType": "semi-automatic",
+    "difficulty": "medium",
+    "notes": "Menu structure API differs between Electron and Tauri"
+  }
+]

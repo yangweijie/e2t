@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.js
+*.js.map
+*.d.ts
+!vitest.config.ts
+!src/**/*.ts
+!src/**/*.tsx
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
